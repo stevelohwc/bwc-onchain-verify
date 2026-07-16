@@ -1,0 +1,27 @@
+[package]
+name = "test_cpi_relay"
+version = "0.1.0"
+description = "TEST-ONLY: relays an arbitrary CPI, signing its own PDA. Stands in for the trading program's CPI signer until Plan C exists. Never deployed to a live network."
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "test_cpi_relay"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { version = "1.0.2", features = ["init-if-needed"] }
+solana-program = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
