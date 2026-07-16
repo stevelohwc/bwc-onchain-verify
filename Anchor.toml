@@ -1,0 +1,31 @@
+[toolchain]
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+bwc = "2sqysa92UTRxsjTr2Jbc8t8YdWnr7Lpb3zFLCynQonvN"
+governance = "EoFAmkxKYqXcMJiHu3q8Tu7gUbE42LgjRFVmK2WPJuJs"
+trading = "6HFbUtRDXAWTFaRNa3tz99FB68dDazwZ9QtsR9ccKopL"
+test_cpi_relay = "Boxbkj1RicNnaijhtwznDGpK4rbcPWBBu4rUgKkRRZxu"
+
+[programs.devnet]
+bwc = "2sqysa92UTRxsjTr2Jbc8t8YdWnr7Lpb3zFLCynQonvN"
+governance = "EoFAmkxKYqXcMJiHu3q8Tu7gUbE42LgjRFVmK2WPJuJs"
+trading = "6HFbUtRDXAWTFaRNa3tz99FB68dDazwZ9QtsR9ccKopL"
+test_cpi_relay = "Boxbkj1RicNnaijhtwznDGpK4rbcPWBBu4rUgKkRRZxu"
+
+[programs.mainnet]
+governance = "CrVg1sMxq4bmrgK2zoXMef7nJcjbGzw5h3B5Q1h8oSuT"
+trading = "5UAJmyxQ29NXeDgeQFsusduXNE2yFhz7zMpLdHGMxDB4"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]
